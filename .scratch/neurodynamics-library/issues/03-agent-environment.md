@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: done
 
 ## What to build
 
@@ -19,15 +19,15 @@ Also update `neurodynamics/__init__.py` to re-export `Agent` and `Environment`.
 
 ## Acceptance criteria
 
-- [ ] `from neurodynamics import Agent, Environment` works
-- [ ] `Agent` accepts `network`, `sense`, `act`, and `position` at construction
-- [ ] `Environment.step(dt)` runs the full sense-all → network-step-all → act-all protocol
-- [ ] All sense functions are called before any network step (verified via ordering test with side-effect tracking)
-- [ ] All network steps are called before any act call (verified via ordering test)
-- [ ] `act` receives the output vector produced by *this* step's network update, not the previous step's
-- [ ] `env.agents` and `env.target` are readable after each step
-- [ ] A minimal two-agent loop runs end-to-end: construct two Agents, run 10 steps, read agent positions
-- [ ] All tests pass
+- [x] `from neurodynamics import Agent, Environment` works
+- [x] `Agent` accepts `network`, `sense`, `act`, and `position` at construction
+- [x] `Environment.step(dt)` runs the full sense-all → network-step-all → act-all protocol
+- [x] All sense functions are called before any network step (verified via ordering test with side-effect tracking)
+- [x] All network steps are called before any act call (verified via ordering test)
+- [x] `act` receives the output vector produced by *this* step's network update, not the previous step's
+- [x] `env.agents` and `env.target` are readable after each step
+- [x] A minimal two-agent loop runs end-to-end: construct two Agents, run 10 steps, read agent positions
+- [x] All tests pass
 
 ## Blocked by
 

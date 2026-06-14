@@ -9,6 +9,8 @@ where σ(x) = 1 / (1 + e^(−x)).
 
 `step(dt, inputs)` returns the sigmoid outputs σ(s + θ) — the activations visible to the outside world (motor, analysis). Raw internal state s is readable via `network.state` for dynamical/phase-space analysis.
 
+No reset method. Callers construct a fresh Network per trial with explicitly specified initial states. Initial state is a meaningful parameter for CTRNN dynamics — a zero default would be misleading.
+
 ## Neuron
 A dataclass holding the parameters and current state of a single neuron: time constant τ, bias θ, gain G, and internal state s. State is mutable (updated each step). Structural parameters (τ, θ, G) are fixed for the lifetime of the Network.
 
@@ -17,6 +19,10 @@ A dataclass representing a single weighted directed link between two neurons: `s
 
 ## Agent
 Wraps a Network and holds the minimal state needed to place it in an Environment: primarily position (a scalar on a 1D line). Acts as the translation layer between the Environment and the Network: maps environment state into a Network input vector, and maps Network output back into motor commands. The Network is unaware of the world; the Agent is the boundary. Owns very little state beyond position.
+
+Constructor: `Agent(network, sense, act, position=0.0)`.
+- `sense(agent, env) -> list[float]` — maps environment state into a Network input vector. The `agent` arg is the calling agent; `env` gives access to all agents and the target.
+- `act(agent, outputs) -> None` — maps Network sigmoid outputs into a motor command. Mutates `agent` in place (e.g. updates `agent.position`). Both are plain functions, not methods.
 
 ## Environment
 Holds a collection of Agents and a target position. Responsible for stepping the whole system forward in a synchronous manner: all sense functions are called first (against current state), then all Networks are stepped, then all act functions are applied. Exposes raw state only — agent positions, target position — no pre-computed signals. Derived signals (contact, distance) live in a separate sensor utilities module, not on Environment.
