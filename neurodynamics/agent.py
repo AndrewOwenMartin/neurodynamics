@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable
 from neurodynamics.network import Network
 
@@ -9,3 +9,4 @@ class Agent:
     sense: Callable
     act: Callable
     position: float = 0.0
+    domain: tuple[float, float] | None = (0.0, 0.33)

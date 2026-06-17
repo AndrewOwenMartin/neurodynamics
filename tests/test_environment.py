@@ -106,6 +106,39 @@ def test_two_agent_loop():
     assert all(len(p) == 2 for p in positions)
 
 
+def test_env_distance_rightward():
+    env = Environment([], target=0.0)
+    assert env.distance(0.3, 0.6) == pytest.approx(0.3)
+
+
+def test_env_distance_leftward():
+    env = Environment([], target=0.0)
+    assert env.distance(0.6, 0.3) == pytest.approx(-0.3)
+
+
+def test_env_distance_wraps_rightward():
+    # 0.1 is 0.2 to the right of 0.9 on a unit circle
+    env = Environment([], target=0.0)
+    assert env.distance(0.9, 0.1) == pytest.approx(0.2)
+
+
+def test_env_distance_wraps_leftward():
+    # 0.9 is 0.2 to the left of 0.1 on a unit circle
+    env = Environment([], target=0.0)
+    assert env.distance(0.1, 0.9) == pytest.approx(-0.2)
+
+
+def test_env_distance_zero():
+    env = Environment([], target=0.0)
+    assert env.distance(0.4, 0.4) == pytest.approx(0.0)
+
+
+def test_env_distance_custom_length():
+    env = Environment([], target=0.0, length=2.0)
+    # on a length-2 loop, 1.8 to 0.2 is 0.4 rightward via wrap
+    assert env.distance(1.8, 0.2) == pytest.approx(0.4)
+
+
 def test_act_output_is_from_this_step():
     # verify act receives the fresh output, not a stale one
     outputs_seen = []

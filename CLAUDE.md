@@ -7,10 +7,8 @@ A Python library implementing Continuous-Time Recurrent Neural Networks (CTRNNs)
 Virtual environment is at `.venv/`. Run tests with:
 
 ```
-PYTHONPATH=. .venv/bin/pytest
+.venv/bin/pytest
 ```
-
-The package is not installed into the venv — `PYTHONPATH=.` is required. Do not use `pip install -e .`; the setuptools editable install does not work with this Python version.
 
 ## Agent skills
 

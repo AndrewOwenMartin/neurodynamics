@@ -1,4 +1,4 @@
-Status: ready-for-agent
+Status: done
 
 ## What to build
 
@@ -40,16 +40,16 @@ The goal of this issue is **correct schema and valid data**, not behavioural val
 
 ## Acceptance criteria
 
-- [ ] Script reads exact parameter values from Fig 4 of the PDF (not just the approximations in the handoff doc)
-- [ ] Both agents are constructed with a 3-neuron Network using the Fig 4 parameters
-- [ ] Sender is constrained to the left region of the environment; receiver roams freely
-- [ ] Receiver's target sensor is fixed at −1 (constant), not the real target distance
-- [ ] Script runs 10 trials without error
-- [ ] Each trial produces a history list with 30,000 entries (300 time units / dt=0.01)
-- [ ] Each history entry contains `positions` (2 floats), `states` (2 × 3 floats), and at minimum enough to reconstruct what happened
-- [ ] All position values remain within [0, 1] throughout every trial
-- [ ] All state values are finite (no NaN or Inf)
-- [ ] Script prints a per-trial summary confirming the above
+- [x] Script reads exact parameter values from Fig 4 of the PDF (not just the approximations in the handoff doc)
+- [x] Both agents are constructed with a 3-neuron Network using the Fig 4 parameters
+- [x] Sender is constrained to the left region of the environment; receiver roams freely
+- [x] Receiver's target sensor is fixed at −1 (constant), not the real target distance
+- [x] Script runs 10 trials without error
+- [x] Each trial produces a history list with 30,000 entries (300 time units / dt=0.01)
+- [x] Each history entry contains `positions` (2 floats), `states` (2 × 3 floats), and at minimum enough to reconstruct what happened
+- [x] All position values remain within [0, 1] throughout every trial
+- [x] All state values are finite (no NaN or Inf)
+- [x] Script prints a per-trial summary confirming the above
 
 ## Blocked by
 
