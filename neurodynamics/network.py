@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+import random
 import math
 
 
@@ -11,7 +12,7 @@ class Neuron:
     tau: float
     bias: float
     gain: float
-    state: float = 0.0
+    state: float = field(default_factory=lambda: random.uniform(0, 1))
 
 
 @dataclass

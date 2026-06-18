@@ -8,5 +8,5 @@ class Agent:
     network: Network
     sense: Callable
     act: Callable
-    position: float = 0.0
-    domain: tuple[float, float] | None = (0.0, 0.33)
+    position: float
+    domain: tuple[float, float] | None

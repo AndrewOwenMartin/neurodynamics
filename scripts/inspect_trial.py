@@ -61,6 +61,7 @@ STEPS             = int(TRIAL_LENGTH / DT)
 
 def _make_network() -> Network:
     neurons = [Neuron(tau=tau, bias=bias, gain=1.0) for tau, bias in _NEURON_PARAMS]
+    print(f"{neurons=}")
     connections = [Connection(src=s, dst=d, weight=w) for s, d, w in _CONNECTION_PARAMS]
     return Network(neurons, connections)
 
@@ -98,6 +99,7 @@ def run_trial(target: float, sender_pos: float, receiver_pos: float) -> list[dic
         sense=_sender_sense,
         act=_act,
         position=sender_pos,
+        domain=(0.0, 0.33),
         # domain defaults to (0.0, 0.33) — sender stays in left region
     )
     receiver = Agent(

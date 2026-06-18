@@ -1,3 +1,4 @@
 docs
 neurodynamics
+scripts
 tests

@@ -128,7 +128,7 @@ def run_trial(
         sense=_sender_sense,
         act=_make_act(),
         position=sender_pos,
-        # domain defaults to (0.0, 0.33) — sender is restricted to left region
+        domain=(0.0, 0.33)
     )
     receiver = Agent(
         network=_make_network(),
